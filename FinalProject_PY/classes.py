@@ -1,4 +1,5 @@
 class Customer:
+    next_customer_id = 1
     def __init__(self, last_name, phone_number):
         self.strLastName = last_name
         self.intCustomerID = Customer.next_customer_id
@@ -59,8 +60,8 @@ class Shop:
         return customer_rentals
     def add_customer(self, last_name, phone_number):
         customer = Customer(last_name, phone_number)
-        self.customer_list.append(customer)
-        print("Customer successfully added!")
+        self.cust_list.append(customer)
+        print("Customer successfully added")
         print(f"Your Customer ID is: {customer.intCustomerID}")
         return customer
     def new_rental(self, customer_id, skis, snowboards, hours):
@@ -81,7 +82,7 @@ class Shop:
             print("Not enough snowboards available.")
             return None
         rental = Rental(customer_id, skis, snowboards, hours)
-        self.rental_list.append(rental)
+        self.rent_list.append(rental)
         self.intSkisInventory -= skis
         self.intSnowboardsInventory -= snowboards
         print("\nRental successfully created!")
@@ -103,7 +104,7 @@ class Shop:
         self.intSnowboardsInventory += rental.intSnowboardsRented
         self.total_income += total_charge
         print("Rental successfully returned!")
-        print(f"Total Charge: ${format(total_charge}.2f"))
+        print(f"Total Charge: ${format(total_charge)}")
     def display_inventory(self):
         print("-Iventory-")
         print(f"Skis Available: {self.intSkisInventory}")
@@ -111,19 +112,19 @@ class Shop:
     def display_open_rentals(self):
         print("-Open Rentals-")
         found = False
-        for rental in self.rental_list:
+        for rental in self.rent_list:
             if not rental.isClosed:
                 rental.display()
                 found = True
         if not found:
             print("There are currently no open rentals.")
     def display_statistics(self):
-        print("-Shop Statistics-)
-        print(f"Total Income: ${format(self.total_income}.2f"))
-        print(f"Total Customers: {len(self.customer_list}"))
-        print(f"Total Rentals: {len(self.rental_list}"))
+        print("-Shop Statistics-")
+        print(f"Total Income: ${format(self.total_income)}")
+        print(f"Total Customers: {len(self.cust_list)}")
+        print(f"Total Rentals: {len(self.rent_list)}")
         open_rentals = 0
-        for rental in self.rental_list:
+        for rental in self.rent_list:
             if not rental.isClosed:
                 open_rentals += 1
         print(f"Open Rentals: {open_rentals}")
